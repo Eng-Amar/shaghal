@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شغّال؟</title>
+<meta name="apple-mobile-web-app-title" content="شغّال؟">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f3f6f4;--card:#fff;--ink:#13241d;--mute:#586860;--line:#d7dfda;--ok:#12754a;--bad:#b3261e;--mid:#8a5a00;--none:#5b6661}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1714;--card:#18221e;--ink:#e9f0ec;--mute:#9fb0a7;--line:#33443d}}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,Tahoma,sans-serif;line-height:1.7}
+main{max-width:520px;margin:auto;padding:20px 16px 32px}
+h1{margin:0;font-size:1.9rem;font-weight:800}
+p{margin:4px 0}
+.mute{color:var(--mute);font-size:.82rem}
+section{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lamp{color:#fff;background:var(--none);padding:14px 16px}
+.lamp b{display:block;font-size:2.2rem;font-weight:800;line-height:1.4}
+.body{padding:12px 16px 16px}
+.strip{display:flex;gap:2px;height:28px;margin-top:6px}
+.strip i{flex:1;border-radius:2px;background:var(--line)}
+.row{display:flex;justify-content:space-between;gap:8px}
+button{flex:1;min-height:48px;margin-top:10px;border:2px solid var(--ok);border-radius:10px;background:transparent;color:var(--ink);font:600 .95rem Alexandria,Tahoma,sans-serif;cursor:pointer}
+button.no{border-color:var(--bad)}
+button:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<main>
+<h1>شغّال؟</h1>
+<p>حالة تطبيق بنكك (بنك الخرطوم) حسب بلاغات المستخدمين</p>
+<p class="mute">خدمة مستقلة غير تابعة للبنك، ولا تطلب رقم حسابك أو كلمة السر أبداً.</p>
+<p class="mute" id="net" role="status">جارٍ تحميل البلاغات…</p>
+<p id="msg" role="status"></p>
+<div id="list"></div>
+</main>
+<script>
+const DB="https://shaghal-3dfb4-default-rtdb.europe-west1.firebasedatabase.app/reports.json";
+const P={ios:"آيفون",android:"أندرويد"},H=36e5,WAIT=3e5,cards={},last={};
+const $=id=>document.getElementById(id);
+let reports=[],loaded=false;
+const okCount=a=>a.filter(x=>x.ok).length;
+function state(a){
+  if(!a.length)return["لا توجد بلاغات","none"];
+  const r=okCount(a)/a.length;
+  return r>=.7?["شغّال","ok"]:r<=.3?["واقف","bad"]:["متقطّع","mid"];
+}
+for(const k in P){
+  const s=document.createElement("section");
+  s.innerHTML=`<div class="lamp"><span>${P[k]}</span><b>…</b><small></small></div><div class="body"><div class="row"><span>الاستقرار خلال 24 ساعة</span><strong>—</strong></div><div class="strip">${"<i></i>".repeat(24)}</div><div class="row mute"><span>قبل 24 ساعة</span><span>الآن</span></div><div class="row"><button>شغّال عندي</button><button class="no">واقف عندي</button></div></div>`;
+  $("list").append(s);
+  cards[k]=s;
+  s.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>send(k,i===0));
+  try{last[k]=Number(localStorage.getItem("last-"+k))||0}catch(e){last[k]=0}
+}
+function render(){
+  const now=Date.now();
+  for(const k in P){
+    const s=cards[k];
+    s.querySelectorAll("button").forEach(b=>b.disabled=now-last[k]<WAIT);
+    if(!loaded)continue;
+    const day=reports.filter(x=>x.p===k&&now-x.t<24*H);
+    const recent=day.filter(x=>now-x.t<H/2),[word,c]=state(recent);
+    s.querySelector(".lamp").style.background=`var(--${c})`;
+    s.querySelector("b").textContent=word;
+    s.querySelector("small").textContent=`عدد البلاغات في آخر 30 دقيقة: ${recent.length}`;
+    s.querySelector("strong").textContent=day.length?Math.round(100*okCount(day)/day.length)+"%":"—";
+    s.querySelectorAll("i").forEach((el,i)=>{
+      const from=now-(24-i)*H;
+      const col=state(day.filter(x=>x.t>=from&&(i===23||x.t<from+H)))[1];
+      el.style.background=col==="none"?"":`var(--${col})`;
+    });
+  }
+}
+async function load(){
+  try{
+    const r=await fetch(DB+"?orderBy=%22t%22&startAt="+(Date.now()-24*H),{cache:"no-store"});
+    if(!r.ok)throw 0;
+    reports=Object.values(await r.json()||{});
+    loaded=true;
+    $("net").textContent="";
+  }catch(e){
+    $("net").textContent="تعذّر الاتصال بقاعدة البيانات. تأكد من الإنترنت.";
+  }
+  render();
+}
+async function send(k,ok){
+  last[k]=Date.now();render();
+  try{
+    const r=await fetch(DB,{method:"POST",body:JSON.stringify({p:k,ok,t:{".sv":"timestamp"}})});
+    if(!r.ok)throw 0;
+    try{localStorage.setItem("last-"+k,last[k])}catch(e){}
+    $("msg").textContent="وصل بلاغك، شكراً. يمكنك الإبلاغ مرة أخرى بعد 5 دقائق.";
+    load();
+  }catch(e){
+    last[k]=0;render();
+    $("msg").textContent="لم يصل بلاغك. تأكد من الإنترنت وحاول مرة أخرى.";
+  }
+}
+render();load();setInterval(load,6e4);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+</script>
+</body>
+</html>
