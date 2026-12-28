@@ -3,105 +3,399 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>شغّال؟</title>
+<title>شغّال؟ حالة تطبيق بنكك الآن</title>
+<meta name="description" content="حالة تطبيق بنكك (بنك الخرطوم) الآن حسب بلاغات المستخدمين: شغّال أم واقف؟ خدمة مستقلة لا تطلب رقم حسابك أو كلمة السر أبداً.">
+<meta property="og:title" content="شغّال؟ حالة تطبيق بنكك الآن">
+<meta property="og:description" content="شوف حالة تطبيق بنكك حسب بلاغات المستخدمين في آخر 30 دقيقة، وبلّغ بضغطة واحدة.">
 <meta name="apple-mobile-web-app-title" content="شغّال؟">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f3f6f4;--card:#fff;--ink:#13241d;--mute:#586860;--line:#d7dfda;--ok:#12754a;--bad:#b3261e;--mid:#8a5a00;--none:#5b6661}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1714;--card:#18221e;--ink:#e9f0ec;--mute:#9fb0a7;--line:#33443d}}
-*{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,Tahoma,sans-serif;line-height:1.7}
-main{max-width:520px;margin:auto;padding:20px 16px 32px}
-h1{margin:0;font-size:1.9rem;font-weight:800}
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--ink:#13241d;--mute:#4c5b53;--line:#c9d4cd;--ok:#0f6b41;--bad:#a81f19;--mid:#7a4d00;--none:#4d5952}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1714;--card:#18221e;--ink:#eef4f0;--mute:#b3c2b9;--line:#3a4c43;--ok:#2e9e68;--bad:#d84a42;--mid:#c98a1b;--none:#6b7a71}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,Tahoma,sans-serif;line-height:1.7;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+main{max-width:540px;margin:auto;padding:20px 16px 36px}
+h1{margin:0;font-size:2rem;font-weight:800}
+h2{font-size:1.05rem;margin:0 0 6px}
 p{margin:4px 0}
-.mute{color:var(--mute);font-size:.82rem}
-section{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mute{color:var(--mute);font-size:.88rem}
+.warn{border:1px solid var(--mid);border-radius:10px;padding:8px 12px;font-size:.9rem}
+section.card{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+section.card.mine{outline:3px solid var(--ok);outline-offset:2px}
 .lamp{color:#fff;background:var(--none);padding:14px 16px}
-.lamp b{display:block;font-size:2.2rem;font-weight:800;line-height:1.4}
+.lamp .plat{font-weight:600}
+.lamp .badge{background:#fff;color:#13241d;border-radius:999px;padding:0 10px;font-size:.78rem;font-weight:800;margin-inline-start:8px}
+.lamp b{display:block;font-size:2.1rem;font-weight:800;line-height:1.45}
 .body{padding:12px 16px 16px}
-.strip{display:flex;gap:2px;height:28px;margin-top:6px}
-.strip i{flex:1;border-radius:2px;background:var(--line)}
-.row{display:flex;justify-content:space-between;gap:8px}
-button{flex:1;min-height:48px;margin-top:10px;border:2px solid var(--ok);border-radius:10px;background:transparent;color:var(--ink);font:600 .95rem Alexandria,Tahoma,sans-serif;cursor:pointer}
-button.no{border-color:var(--bad)}
-button:disabled{opacity:.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.strip{display:flex;gap:2px;height:30px;margin-top:6px}
+.strip button{flex:1;min-width:0;min-height:30px;margin:0;padding:0;border:0;border-radius:2px;background:var(--line);cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.btns{display:flex;gap:10px}
+button.act{flex:1;min-height:52px;margin-top:10px;border:2px solid var(--ok);border-radius:10px;background:transparent;color:var(--ink);font:600 1rem Alexandria,Tahoma,sans-serif;cursor:pointer}
+button.act.no{border-color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips button{min-height:40px;padding:4px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 .9rem Alexandria,Tahoma,sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok);color:#fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tools button,.tools a{flex:1;text-align:center;min-height:48px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 .95rem Alexandria,Tahoma,sans-serif;cursor:pointer;text-decoration:none}
+.info{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.info ul{margin:4px 0;padding-inline-start:20px}
+#msg{min-height:1.7em;font-weight:600}
+#msg button{margin-inline-start:10px;min-height:36px;padding:2px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 .88rem Alexandria,Tahoma,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+table.fx{width:100%;border-collapse:collapse;margin-top:8px}
+table.fx th,table.fx td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+table.fx td.num{font-weight:800;white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
 <h1>شغّال؟</h1>
-<p>حالة تطبيق بنكك (بنك الخرطوم) حسب بلاغات المستخدمين</p>
+<p id="subtitle">حالة تطبيق بنكك (بنك الخرطوم) حسب بلاغات المستخدمين</p>
+<nav id="banks" aria-label="اختر البنك" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></nav>
 <p class="mute">خدمة مستقلة غير تابعة للبنك، ولا تطلب رقم حسابك أو كلمة السر أبداً.</p>
+<p class="warn">تنبيه أمان: ما تدخل رقم حسابك أو كلمة سر بنكك في أي موقع يصلك برابط، حتى لو شكله رسمي.</p>
 <p class="mute" id="net" role="status">جارٍ تحميل البلاغات…</p>
-<p id="msg" role="status"></p>
+<p id="msg" role="status" aria-live="polite"></p>
 <div id="list"></div>
+
+<div class="tools">
+  <a id="share" href="#" target="_blank" rel="noopener">شارك الحالة في واتساب</a>
+  <button id="notify" type="button">نبّهني لما يرجع يشتغل</button>
+  <button id="refresh" type="button">تحديث الآن</button>
+</div>
+<p class="mute" id="notifyNote"></p>
+
+<div class="info" id="fx">
+  <h2>أسعار العملات مقابل الجنيه السوداني</h2>
+  <p class="mute" id="fxMeta">جارٍ تحميل الأسعار…</p>
+  <div id="fxTable"></div>
+  <p class="mute">الأسعار استرشادية وقابلة للتغيير، وليست عرض بيع أو شراء. قبل أي تحويل كبير اتأكد من السعر عند الصرّاف أو البنك.</p>
+</div>
+
+<div class="info">
+  <h2>كيف تُحسب الحالة؟</h2>
+  <p class="mute">الحالة محسوبة من بلاغات آخر 30 دقيقة. لو البلاغات أقل من 3 بنعرض «بيانات غير كافية» بدل ما نخمّن. نسبة الاستقرار لآخر 24 ساعة بتظهر بس لو في 5 بلاغات على الأقل، وعدد البلاغات مكتوب جنبها دايماً. الصفحة بتتحدّث تلقائياً كل دقيقة.</p>
+</div>
+
+<div class="info">
+  <h2>لو التطبيق واقف عندك، شنو تعمل هسي؟</h2>
+  <ul>
+    <li>اتأكد إن الإنترنت شغال عندك بفتح موقع تاني.</li>
+    <li>اقفل التطبيق وافتحه من جديد، وجرّب شبكة تانية لو متاحة.</li>
+    <li>لو العملية مستعجلة، استخدم قنوات البنك الرسمية المعروفة ليك أو أقرب فرع، وما تثق في أرقام أو روابط بتجيك من ناس ما بتعرفهم.</li>
+    <li>بلّغ هنا عشان غيرك يعرف، وفعّل التنبيه فوق عشان نعلمك لما البلاغات ترجع تقول إنه شغّال، طالما الصفحة دي مفتوحة عندك.</li>
+  </ul>
+</div>
+
+<div class="info">
+  <h2>من نحن والخصوصية</h2>
+  <p class="mute">«شغّال؟» خدمة مجتمعية مستقلة لمتابعة حالة تطبيقات البنوك السودانية من بلاغات المستخدمين، وهي غير تابعة لأي بنك. البلاغ بيرسل بس: البنك المختار، نوع جهازك (آيفون أو أندرويد)، شغّال أو واقف، وقت البلاغ، ونوع المشكلة لو اخترته. ما بنطلب ولا بنخزّن رقم حساب أو كلمة سر أو اسم. البلاغات بتظهر مجمّعة كأعداد ونسب فقط.</p>
+</div>
 </main>
+
 <script>
-const DB="https://shaghal-3dfb4-default-rtdb.europe-west1.firebasedatabase.app/reports.json";
-const P={ios:"آيفون",android:"أندرويد"},H=36e5,WAIT=3e5,cards={},last={};
+const DB="https://shaghal-3dfb4-default-rtdb.europe-west1.firebasedatabase.app/reports";
+const P={ios:"آيفون",android:"أندرويد"};
+const BANKS={
+ khartoum:{name:"بنك الخرطوم",app:"تطبيق بنكك"},
+ faisal:{name:"بنك فيصل الإسلامي",app:"تطبيق فوري"},
+ omdurman:{name:"بنك أم درمان الوطني",app:"تطبيق أوكاش (O-Cash)"}
+};
+let bank="khartoum";
+try{const saved=localStorage.getItem("bank");if(BANKS[saved])bank=saved}catch(e){}
+const bankOf=x=>x.b&&BANKS[x.b]?x.b:"khartoum";
+const H=36e5,WAIT=3e5,MIN_RECENT=3,MIN_DAY=5;
 const $=id=>document.getElementById(id);
-let reports=[],loaded=false;
-const okCount=a=>a.filter(x=>x.ok).length;
-function state(a){
-  if(!a.length)return["لا توجد بلاغات","none"];
-  const r=okCount(a)/a.length;
+const cards={},last={};
+let reports=[],loaded=false,lastReport=null,prevWord={},notifyOn=false;
+
+const ua=navigator.userAgent||"";
+const myPlatform=/iPhone|iPad|iPod/i.test(ua)?"ios":/Android/i.test(ua)?"android":null;
+const order=myPlatform?[myPlatform,...Object.keys(P).filter(k=>k!==myPlatform)]:Object.keys(P);
+
+const okN=a=>a.filter(x=>x.ok).length;
+function ago(t,now){
+  const m=Math.max(0,Math.round((now-t)/6e4));
+  if(m<1)return"قبل أقل من دقيقة";
+  if(m===1)return"قبل دقيقة";
+  if(m<60)return"قبل "+m+" دقيقة";
+  const h=Math.round(m/60);
+  return h===1?"قبل ساعة":"قبل "+h+" ساعة";
+}
+function statusOf(recent){
+  if(recent.length<MIN_RECENT)return["بيانات غير كافية","none"];
+  const r=okN(recent)/recent.length;
   return r>=.7?["شغّال","ok"]:r<=.3?["واقف","bad"]:["متقطّع","mid"];
 }
-for(const k in P){
+function hourState(a){
+  if(!a.length)return"none";
+  const r=okN(a)/a.length;
+  return r>=.7?"ok":r<=.3?"bad":"mid";
+}
+
+for(const id in BANKS){
+  const b=document.createElement("button");
+  b.type="button";b.innerHTML="<b style='display:block'>"+BANKS[id].name+"</b><small style='display:block;opacity:.85'>"+BANKS[id].app.replace(/^تطبيق /,"")+"</small>";b.dataset.bank=id;b.setAttribute("aria-label",BANKS[id].name+"، "+BANKS[id].app);
+  b.style.cssText="flex:1;min-height:48px;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 .95rem Alexandria,Tahoma,sans-serif;cursor:pointer";
+  b.onclick=()=>{bank=id;try{localStorage.setItem("bank",id)}catch(e){}prevWord={};render();renderRates()};
+  $("banks").append(b);
+}
+{
+  const b=document.createElement("button");
+  b.type="button";b.innerHTML="<b style='display:block'>العملات الأجنبية</b><small style='display:block;opacity:.85'>مقابل الجنيه السوداني</small>";
+  b.style.cssText="flex:1;min-height:48px;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 .95rem Alexandria,Tahoma,sans-serif;cursor:pointer";
+  b.onclick=()=>document.getElementById("fx").scrollIntoView({behavior:"smooth"});
+  $("banks").append(b);
+}
+for(const k of order){
   const s=document.createElement("section");
-  s.innerHTML=`<div class="lamp"><span>${P[k]}</span><b>…</b><small></small></div><div class="body"><div class="row"><span>الاستقرار خلال 24 ساعة</span><strong>—</strong></div><div class="strip">${"<i></i>".repeat(24)}</div><div class="row mute"><span>قبل 24 ساعة</span><span>الآن</span></div><div class="row"><button>شغّال عندي</button><button class="no">واقف عندي</button></div></div>`;
+  s.className="card"+(k===myPlatform?" mine":"");
+  s.setAttribute("aria-label","حالة تطبيق بنكك على "+P[k]);
+  s.innerHTML=
+    '<div class="lamp"><span class="plat">'+P[k]+'</span>'+
+    (k===myPlatform?'<span class="badge">جهازك</span>':'')+
+    '<b>…</b><small></small></div>'+
+    '<div class="body">'+
+      '<div class="row"><span>بلاغات آخر 30 دقيقة</span><strong class="counts">—</strong></div>'+
+      '<div class="row"><span>آخر بلاغ</span><strong class="lastAt">—</strong></div>'+
+      '<div class="row"><span>الاستقرار خلال 24 ساعة</span><strong class="pct">—</strong></div>'+
+      '<div class="strip" role="group" aria-label="بلاغات كل ساعة في آخر 24 ساعة"></div>'+
+      '<div class="row mute"><span>قبل 24 ساعة</span><span>الآن</span></div>'+
+      '<p class="mute hourDetail">اضغط أي عمود عشان تشوف بلاغات الساعة دي.</p>'+
+      '<div class="legend"><span><i style="background:var(--ok)"></i>شغّال</span><span><i style="background:var(--mid)"></i>متقطّع</span><span><i style="background:var(--bad)"></i>واقف</span><span><i style="background:var(--line)"></i>لا بلاغات</span></div>'+
+      '<div class="btns">'+
+        '<button type="button" class="act yes" disabled aria-label="شغّال عندي على '+P[k]+'">شغّال عندي</button>'+
+        '<button type="button" class="act no" disabled aria-label="واقف عندي على '+P[k]+'">واقف عندي</button>'+
+      '</div>'+
+      '<p class="mute cool"></p>'+
+      '<div class="chips" hidden></div>'+
+    '</div>';
+  const strip=s.querySelector(".strip");
+  for(let i=0;i<24;i++){
+    const b=document.createElement("button");
+    b.type="button";b.dataset.hour=i;
+    b.setAttribute("aria-label","بلاغات قبل "+(23-i)+" ساعة");
+    b.onclick=()=>showHour(k,i);
+    strip.append(b);
+  }
+  s.querySelector(".yes").onclick=()=>send(k,true);
+  s.querySelector(".no").onclick=()=>send(k,false);
   $("list").append(s);
   cards[k]=s;
-  s.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>send(k,i===0));
-  try{last[k]=Number(localStorage.getItem("last-"+k))||0}catch(e){last[k]=0}
+  try{last[k]=Number(localStorage.getItem("last-"+bank+"-"+k))||Number(localStorage.getItem("last-"+k))||0}catch(e){last[k]=0}
 }
+
+function showHour(k,i){
+  const now=Date.now(),from=now-(24-i)*H;
+  const a=reports.filter(x=>bankOf(x)===bank&&x.p===k&&x.t>=from&&(i===23||x.t<from+H));
+  const when=new Date(from).toLocaleTimeString("ar-SD",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Khartoum"});
+  cards[k].querySelector(".hourDetail").textContent=a.length
+    ?"الساعة البادئة "+when+" بتوقيت الخرطوم: "+okN(a)+" شغّال / "+(a.length-okN(a))+" واقف."
+    :"الساعة البادئة "+when+" بتوقيت الخرطوم: لا توجد بلاغات.";
+}
+
 function render(){
   const now=Date.now();
-  for(const k in P){
-    const s=cards[k];
-    s.querySelectorAll("button").forEach(b=>b.disabled=now-last[k]<WAIT);
+  $("subtitle").textContent="حالة "+BANKS[bank].app+" ("+BANKS[bank].name+") حسب بلاغات المستخدمين";
+  document.title="شغّال؟ حالة "+BANKS[bank].app+" الآن";
+  document.querySelectorAll("#banks button").forEach(b=>{
+    const active=b.dataset.bank===bank;
+    b.setAttribute("aria-pressed",String(active));
+    b.style.background=active?"var(--ok)":"var(--card)";
+    b.style.color=active?"#fff":"var(--ink)";
+    b.style.borderColor=active?"var(--ok)":"var(--line)";
+  });
+  for(const k of order){
+    const s=cards[k],cool=s.querySelector(".cool");
+    let lastAt=last[k]||0;
+    try{lastAt=Math.max(lastAt,Number(localStorage.getItem("last-"+bank+"-"+k))||0)}catch(e){}
+    const waitMs=WAIT-(now-lastAt);
+    s.querySelectorAll(".act").forEach(b=>b.disabled=!loaded||waitMs>0);
+    cool.textContent=loaded&&waitMs>0?"بلّغت قبل شوية، تقدر تبلّغ تاني بعد "+Math.ceil(waitMs/6e4)+" دقيقة.":"";
     if(!loaded)continue;
-    const day=reports.filter(x=>x.p===k&&now-x.t<24*H);
-    const recent=day.filter(x=>now-x.t<H/2),[word,c]=state(recent);
-    s.querySelector(".lamp").style.background=`var(--${c})`;
-    s.querySelector("b").textContent=word;
-    s.querySelector("small").textContent=`عدد البلاغات في آخر 30 دقيقة: ${recent.length}`;
-    s.querySelector("strong").textContent=day.length?Math.round(100*okCount(day)/day.length)+"%":"—";
-    s.querySelectorAll("i").forEach((el,i)=>{
+    const day=reports.filter(x=>bankOf(x)===bank&&x.p===k&&now-x.t<24*H);
+    const recent=day.filter(x=>now-x.t<H/2);
+    const[word,c]=statusOf(recent);
+    s.querySelector(".lamp").style.background="var(--"+c+")";
+    s.querySelector(".lamp b").textContent=recent.length?word:"الحالة غير معروفة";
+    s.querySelector(".lamp small").textContent=recent.length<MIN_RECENT
+      ?"بلاغات قليلة في آخر 30 دقيقة، كن من أوائل المبلّغين."
+      :"حسب بلاغات آخر 30 دقيقة.";
+    s.querySelector(".counts").textContent=okN(recent)+" شغّال / "+(recent.length-okN(recent))+" واقف";
+    s.querySelector(".lastAt").textContent=day.length?ago(Math.max(...day.map(x=>x.t)),now):"لا بلاغات في آخر 24 ساعة";
+    s.querySelector(".pct").textContent=day.length>=MIN_DAY
+      ?Math.round(100*okN(day)/day.length)+"% (من "+day.length+" بلاغ)"
+      :"بيانات غير كافية ("+day.length+" بلاغ)";
+    s.querySelectorAll(".strip button").forEach((el,i)=>{
       const from=now-(24-i)*H;
-      const col=state(day.filter(x=>x.t>=from&&(i===23||x.t<from+H)))[1];
-      el.style.background=col==="none"?"":`var(--${col})`;
+      const col=hourState(day.filter(x=>x.t>=from&&(i===23||x.t<from+H)));
+      el.style.background=col==="none"?"var(--line)":"var(--"+col+")";
     });
+    if(notifyOn&&prevWord[k]&&prevWord[k]!=="شغّال"&&word==="شغّال"&&"Notification"in window&&Notification.permission==="granted"){
+      new Notification(BANKS[bank].app+" رجع يشتغل على "+P[k],{body:"البلاغات الأخيرة بتقول التطبيق شغّال الآن."});
+    }
+    prevWord[k]=word;
   }
+  updateShare();
 }
+
+function updateShare(){
+  const now=Date.now(),parts=[];
+  for(const k of order){
+    const recent=reports.filter(x=>bankOf(x)===bank&&x.p===k&&now-x.t<H/2);
+    parts.push(P[k]+": "+(recent.length?statusOf(recent)[0]:"غير معروفة")+" ("+okN(recent)+" شغّال / "+(recent.length-okN(recent))+" واقف)");
+  }
+  const text="حالة "+BANKS[bank].app+" الآن حسب بلاغات المستخدمين:\n"+parts.join("\n")+"\n"+location.href;
+  $("share").href="https://wa.me/?text="+encodeURIComponent(text);
+}
+
 async function load(){
   try{
-    const r=await fetch(DB+"?orderBy=%22t%22&startAt="+(Date.now()-24*H),{cache:"no-store"});
-    if(!r.ok)throw 0;
-    reports=Object.values(await r.json()||{});
+    const r=await fetch(DB+".json?orderBy=%22t%22&startAt="+(Date.now()-24*H),{cache:"no-store"});
+    if(!r.ok)throw new Error("bad response");
+    reports=Object.values(await r.json()||{}).filter(x=>x&&P[x.p]&&typeof x.t==="number");
     loaded=true;
-    $("net").textContent="";
+    const t=new Date().toLocaleTimeString("ar-SD",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Khartoum"});
+    $("net").textContent="آخر تحديث "+t+" بتوقيت الخرطوم، وبيتحدّث تلقائياً كل دقيقة.";
   }catch(e){
-    $("net").textContent="تعذّر الاتصال بقاعدة البيانات. تأكد من الإنترنت.";
+    $("net").innerHTML='تعذّر تحميل البلاغات. تأكد من الإنترنت. <button type="button" id="retry">حاول مجدداً</button>';
+    const rb=$("retry");if(rb)rb.onclick=load;
   }
   render();
 }
+
+function showMsg(text,withUndo){
+  const m=$("msg");m.textContent=text;
+  if(withUndo&&lastReport){
+    const b=document.createElement("button");
+    b.type="button";b.textContent="تراجع عن البلاغ";
+    b.onclick=undoReport;
+    m.append(b);
+  }
+}
+
 async function send(k,ok){
   last[k]=Date.now();render();
   try{
-    const r=await fetch(DB,{method:"POST",body:JSON.stringify({p:k,ok,t:{".sv":"timestamp"}})});
-    if(!r.ok)throw 0;
-    try{localStorage.setItem("last-"+k,last[k])}catch(e){}
-    $("msg").textContent="وصل بلاغك، شكراً. يمكنك الإبلاغ مرة أخرى بعد 5 دقائق.";
+    const r=await fetch(DB+".json",{method:"POST",body:JSON.stringify({b:bank,p:k,ok,t:{".sv":"timestamp"}})});
+    if(!r.ok)throw new Error("bad response");
+    const data=await r.json().catch(()=>({}));
+    lastReport={key:data.name||null,k,ok};
+    try{localStorage.setItem("last-"+bank+"-"+k,String(last[k]))}catch(e){}
+    showMsg("وصل بلاغك، شكراً. تقدر تبلّغ تاني بعد 5 دقائق.",!!lastReport.key);
+    if(!ok)offerIssueChips(k);
     load();
   }catch(e){
     last[k]=0;render();
-    $("msg").textContent="لم يصل بلاغك. تأكد من الإنترنت وحاول مرة أخرى.";
+    showMsg("لم يصل بلاغك. تأكد من الإنترنت وحاول مرة أخرى.",false);
   }
 }
-render();load();setInterval(load,6e4);
+
+async function undoReport(){
+  if(!lastReport||!lastReport.key)return;
+  try{
+    const r=await fetch(DB+"/"+encodeURIComponent(lastReport.key)+".json",{method:"DELETE"});
+    if(!r.ok)throw new Error("bad response");
+    last[lastReport.k]=0;
+    try{localStorage.removeItem("last-"+bank+"-"+lastReport.k)}catch(e){}
+    cards[lastReport.k].querySelector(".chips").hidden=true;
+    lastReport=null;
+    showMsg("اتلغى بلاغك.",false);
+    load();
+  }catch(e){
+    showMsg("ما قدرنا نلغي البلاغ. ممكن يكون اتسجّل خلاص.",false);
+  }
+  render();
+}
+
+function offerIssueChips(k){
+  if(!lastReport||!lastReport.key)return;
+  const box=cards[k].querySelector(".chips");
+  const issues=[["login","تسجيل الدخول"],["transfer","التحويل"],["slow","بطيء شديد"],["error","رسالة خطأ"],["balance","الرصيد ما بيظهر"]];
+  box.innerHTML="<span class='mute'>المشكلة وين بالضبط؟ (اختياري)</span>";
+  for(const[value,label]of issues){
+    const b=document.createElement("button");
+    b.type="button";b.textContent=label;b.setAttribute("aria-pressed","false");
+    b.onclick=async()=>{
+      box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      try{
+        await fetch(DB+"/"+encodeURIComponent(lastReport.key)+".json",{method:"PATCH",body:JSON.stringify({issue:value})});
+        showMsg("تمام، سجّلنا إن المشكلة في "+label+". شكراً ليك.",true);
+      }catch(e){/* optional detail; ignore failure */}
+    };
+    box.append(b);
+  }
+  box.hidden=false;
+}
+
+$("refresh").onclick=()=>{load();loadRates()};
+const CUR={USD:"الدولار الأمريكي",SAR:"الريال السعودي",AED:"الدرهم الإماراتي",EUR:"اليورو",GBP:"الجنيه الإسترليني",EGP:"الجنيه المصري",QAR:"الريال القطري",KWD:"الدينار الكويتي"};
+let ratesData=null;
+function fxTable(rates){
+  if(!rates)return"<p class='mute'>لسه ما اتنشرت أسعار هنا.</p>";
+  const fmt=n=>Number(n).toLocaleString("ar-SD",{maximumFractionDigits:2});
+  let html='<table class="fx"><thead><tr><th>العملة</th><th>شراء</th><th>بيع</th></tr></thead><tbody>',any=false;
+  for(const code in CUR){
+    const v=rates[code];if(!v)continue;any=true;
+    html+="<tr><td>"+CUR[code]+" ("+code+")</td><td class='num'>"+fmt(v.buy)+"</td><td class='num'>"+fmt(v.sell)+"</td></tr>";
+  }
+  return any?html+"</tbody></table>":"<p class='mute'>لسه ما اتنشرت أسعار هنا.</p>";
+}
+function renderRates(){
+  if(!ratesData)return;
+  const parallel=ratesData.parallel||ratesData.rates||{};
+  const bankRates=(ratesData.banks&&ratesData.banks[bank])||{};
+  const fmt=n=>n==null?"—":Number(n).toLocaleString("ar-SD",{maximumFractionDigits:2});
+  let html="",any=false;
+  for(const code in CUR){
+    const par=parallel[code],bnk=bankRates[code];
+    if(!par&&!bnk)continue;any=true;
+    html+="<div style='border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px'>"
+      +"<b style='display:block'>"+CUR[code]+" ("+code+")</b>"
+      +"<div style='display:flex;justify-content:space-between;margin-top:6px'><span>السوق الموازي</span><span>شراء <b>"+fmt(par&&par.buy)+"</b> · بيع <b>"+fmt(par&&par.sell)+"</b></span></div>"
+      +"<div style='display:flex;justify-content:space-between;margin-top:4px'><span>سعر "+BANKS[bank].name+"</span><span>شراء <b>"+fmt(bnk&&bnk.buy)+"</b> · بيع <b>"+fmt(bnk&&bnk.sell)+"</b></span></div>"
+      +"</div>";
+  }
+  $("fxTable").innerHTML=any?html:"<p class='mute'>لسه ما اتنشرت أسعار هنا.</p>";
+}
+async function loadRates(){
+  try{
+    const r=await fetch(DB.replace(/\/reports$/,"/rates")+".json",{cache:"no-store"});
+    if(!r.ok)throw new Error("bad response");
+    ratesData=await r.json();
+    if(!ratesData){$("fxMeta").textContent="لسه ما اتنشرت أسعار هنا. حتظهر أول ما تتحدّث.";$("fxTable").innerHTML="";return}
+    const when=ratesData.updatedAt?new Date(ratesData.updatedAt).toLocaleString("ar-SD",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Khartoum"}):"غير معروف";
+    $("fxMeta").textContent="آخر تحديث: "+when+" بتوقيت الخرطوم"+(ratesData.source?" · المصدر: "+ratesData.source:"");
+    renderRates();
+  }catch(e){
+    $("fxMeta").textContent="تعذّر تحميل الأسعار حالياً.";
+  }
+}
+
+$("notify").onclick=async()=>{
+  if(!("Notification"in window)){
+    $("notifyNote").textContent="المتصفح ده ما بيدعم التنبيهات. خلي الصفحة مفتوحة وراقب الحالة هنا.";
+    return;
+  }
+  const perm=await Notification.requestPermission();
+  if(perm==="granted"){
+    notifyOn=true;
+    $("notify").textContent="التنبيه مفعّل";
+    $("notifyNote").textContent="حننبّهك هنا لو البلاغات قالت التطبيق رجع يشتغل، طالما الصفحة دي مفتوحة عندك.";
+  }else{
+    $("notifyNote").textContent="التنبيهات مقفولة من إعدادات المتصفح. فعّلها للموقع ده لو عايز التنبيه.";
+  }
+};
+
+render();load();loadRates();
+setInterval(load,6e4);setInterval(loadRates,3e5);
+setInterval(render,3e4);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 </script>
 </body>
